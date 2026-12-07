@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:levelup/bd/desempenho_dao.dart';
 import 'package:levelup/domain/desempenho.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:levelup/telas/map_page.dart';
 
 
 class Perfil extends StatefulWidget {
@@ -38,7 +42,7 @@ class _PerfilState extends State<Perfil> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Meu Perfil',style: TextStyle(fontWeight: FontWeight.bold)),
+        title: Text('Meu Perfil', style: GoogleFonts.chewy(fontSize: 38)),
         backgroundColor: const Color(0xFFC8B7ED),
         centerTitle: true,
       ),
@@ -51,12 +55,34 @@ class _PerfilState extends State<Perfil> {
             child: Icon(Icons.person, size: 45, color: Color(0xFFFAFAFA)),
           ),
           const SizedBox(height: 10),
-          const Text("Nome do Aluno", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 20),
+          Text("Marina Santos", style: GoogleFonts.lora(fontSize: 20, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 30),
+
+          Text("Seu local de prova:", style: GoogleFonts.lora(fontSize: 16, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 10),
+
+          Card(
+            margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            elevation: 3,
+            child: ListTile(
+              leading: const Icon(Icons.location_on, color: Color(0xFFC8B7ED), size: 32),
+              title: Text(
+                "Escola Estadual Professor José Quintela Cavalcante",
+                style: GoogleFonts.lora(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              subtitle: const Text("Arapiraca - AL"),
+              trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+              //PARTE DA IMPLEMENTAÇÃO DO GOOGLE MAPS
+              onTap: () async {
+              },
+            ),
+          ),
+          const SizedBox(height: 30),
 
 
           const Text("Seu Desempenho:", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 10),
+
 
 
           Expanded(

@@ -31,7 +31,7 @@ class _TelaSplashState extends State<TelaSplash> {
         context,
         MaterialPageRoute(
           builder: (context) {
-            return TelaInicial();
+            return TelaLogin();
           },
         ),
       );
@@ -40,7 +40,7 @@ class _TelaSplashState extends State<TelaSplash> {
         context,
         MaterialPageRoute(
           builder: (context) {
-            return TelaLogin();
+            return TelaInicial();
           },
         ),
       );

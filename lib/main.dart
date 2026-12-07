@@ -4,6 +4,6 @@ import 'telas/map_page.dart';
 
 void main() {
 
-  runApp(MaterialApp(home: MapPage()));
+  runApp(MaterialApp(home: TelaSplash()));
 
 }

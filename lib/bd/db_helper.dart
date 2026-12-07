@@ -17,6 +17,8 @@ class DBHelper{
 
     //Tabelas
 
+
+
     String sql = '''
    CREATE TABLE QUESTAO(
    id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -152,6 +154,24 @@ class DBHelper{
 
     sql = '''INSERT INTO RANKING (name,level) VALUES ('Maya','LV.13');''';
     await db.execute(sql);
+
+    sql = '''
+CREATE TABLE DESEMPENHO(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  materia TEXT NOT NULL,
+  acertos INTEGER NOT NULL,
+  total INTEGER NOT NULL
+);
+''';
+    await db.execute(sql);
+
+    await db.execute("INSERT INTO DESEMPENHO (materia, acertos, total) VALUES ('Linguagens', 32, 45);");
+    await db.execute("INSERT INTO DESEMPENHO (materia, acertos, total) VALUES ('Ciências Humanas', 28, 45);");
+    await db.execute("INSERT INTO DESEMPENHO (materia, acertos, total) VALUES ('Ciências da Natureza', 15, 45);");
+    await db.execute("INSERT INTO DESEMPENHO (materia, acertos, total) VALUES ('Matemática', 40, 45);");
+
+
+
 
 ///String sqlNatureza = '''
    ///CREATE TABLE QUESTAO_NATUREZA(
