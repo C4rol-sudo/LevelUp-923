@@ -28,7 +28,7 @@ class RankingApi {
 
   Future<List<AlunoDestaque>> fetchRankingEnem() async {
     final response = await dio.get(
-      'https://raw.githubusercontent.com/mocki-codes/mock-api/main/enem_ranking.json',
+      'https://raw.githubusercontent.com/C4rol-sudo/LevelUp-923/refs/heads/main/enem_ranking.json',
     );
 
     if (response.statusCode == 200) {
