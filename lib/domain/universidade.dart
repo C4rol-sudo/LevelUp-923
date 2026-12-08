@@ -1,14 +1,14 @@
 class Universidade{
 
-  late String nome;
-  late String estado;
-  late String cidade;
+  late String uf;
   late String cep;
+  late String municipio;
+  late String nome_fantasia;
 
   Universidade.fromjson(Map<String, dynamic>json ){
-    nome = json['nome'];
-    estado = json['estado'];
-    cidade = json['cidade'];
+    nome_fantasia = json['nome_fantasia'];
+    uf = json['uf'];
+    municipio = json['municipio'];
     cep = json['cep'];
   }
 
