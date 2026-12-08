@@ -1,61 +1,119 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:levelup/domain/universidade.dart';
+import 'package:levelup/api/localizacao_api.dart';
+import '../telas/mapa_universidades.dart';
 
-class EstruturaBotao extends StatefulWidget{
-  Universidade universidade;
-  EstruturaBotao({super.key, required this.universidade});
+class EstruturaBotao extends StatefulWidget {
+  final Universidade universidade;
+  const EstruturaBotao({super.key, required this.universidade});
+
   @override
   State<EstruturaBotao> createState() => _EstruturaBotaoState();
 }
 
-class _EstruturaBotaoState extends State<EstruturaBotao>{
-  @override
-  Widget build(BuildContext context){
-    return Column(
-      children:[
-        SizedBox(
-        width: double.infinity,
-        child: ElevatedButton(
-          onPressed: (){
-          },
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Color(0xFFBDE0FE),
-            foregroundColor: Colors.black,
-            padding: EdgeInsets.symmetric(horizontal: 34, vertical: 15),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(50),
-            ),
-            elevation: 4
-          ),
-          child: Row(
-            children: [
-              SizedBox(width: 0),
-                CircleAvatar(
-                radius: 34,
-                backgroundColor: Color(0xFFFFFFFF),
-                child: Icon(Icons.school, size: 30, color: Color(0xFF9BD0FD)),
-                ),
-              SizedBox(width: 15),
-              Column(
-                children:[
-                Text('${widget.universidade.nome}',
-                style:GoogleFonts.inika(fontSize: 17, fontWeight: FontWeight.bold)),
-                Row(
-                  children:[
-                    Text('${widget.universidade.cidade}', style: GoogleFonts.inika(fontSize: 15)),
-                    Text('|', style: GoogleFonts.inika(fontSize: 15)),
-                    Text('${widget.universidade.estado}', style: GoogleFonts.inika(fontSize:15))
-                  ]
-                  ),
-                ]
-              )
-            ]
-          )
+class _EstruturaBotaoState extends State<EstruturaBotao> {
+  bool _favoritado = false;
+  bool _carregandoMapa = false;
+  final LocalizacaoApi _localizacaoApi = LocalizacaoApi();
+
+  Future<void> _abrirMapa() async {
+    setState(() => _carregandoMapa = true);
+
+    final localizacao = await _localizacaoApi.findByUniversidade(widget.universidade);
+
+    if (!mounted) return;
+    setState(() => _carregandoMapa = false);
+
+    if (localizacao != null) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => MapaUniversidades(localizacao: localizacao, universidade: widget.universidade),
         ),
-      ),
-        SizedBox(height: 15)
-      ]
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Não foi possível obter a localização desta universidade.')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: _carregandoMapa ? null : _abrirMapa,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFBDE0FE),
+              foregroundColor: Colors.black,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(50),
+              ),
+              elevation: 4,
+            ),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 25,
+                  backgroundColor: Colors.white,
+                  child: IconButton(
+                    onPressed: () {
+                      setState(() {
+                        _favoritado = !_favoritado;
+                      });
+                    },
+                    icon: const Icon(Icons.favorite, size: 20),
+                    color: _favoritado ? Colors.pinkAccent : const Color(0xFF70BDFB),
+                  ),
+                ),
+                const SizedBox(width: 15),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.universidade.nome_fantasia,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.inika(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          Text(
+                            widget.universidade.municipio,
+                            style: GoogleFonts.inika(fontSize: 12),
+                          ),
+                          Text(' | ', style: GoogleFonts.inika(fontSize: 12)),
+                          Text(
+                            widget.universidade.uf,
+                            style: GoogleFonts.inika(fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                if (_carregandoMapa)
+                  const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 15),
+      ],
     );
   }
 }
