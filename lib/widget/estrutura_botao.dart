@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:levelup/domain/universidade.dart';
 import 'package:levelup/api/localizacao_api.dart';
+import '../provider/favorito_provider.dart';
 import '../telas/mapa_universidades.dart';
+import 'package:provider/provider.dart';
 
 class EstruturaBotao extends StatefulWidget {
   final Universidade universidade;
@@ -63,6 +65,7 @@ class _EstruturaBotaoState extends State<EstruturaBotao> {
                   backgroundColor: Colors.white,
                   child: IconButton(
                     onPressed: () {
+                      context.read<FavoritoProvider>().addFavorito(widget.universidade);
                       setState(() {
                         _favoritado = !_favoritado;
                       });
