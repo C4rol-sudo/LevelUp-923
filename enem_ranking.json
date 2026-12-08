@@ -1,18 +1,18 @@
 [
   {
-    "name": "Ana Clara Silva",
+    "nome": "Ana Clara Silva",
     "pontuacao": 980,
     "estado": "AL",
     "conquista": "Redação Nota 1000"
   },
   {
-    "name": "Lucas Mendes",
+    "nome": "Lucas Mendes",
     "pontuacao": 945,
     "estado": "SP",
     "conquista": "Top 1% Matemática"
   },
   {
-    "name": "Mariana Costa",
+    "nome": "Mariana Costa",
     "pontuacao": 920,
     "estado": "PE",
     "conquista": "Destaque Ciências da Natureza"
