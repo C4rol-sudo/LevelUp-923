@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:levelup/domain/universidade.dart';
-import 'package:levelup/bd/universidade_dao.dart';
 import 'package:levelup/widget/estrutura_botao.dart';
+
+import '../api/universidade_api.dart';
+import 'favoritos_universidades.dart';
 
 class TelaUniversidades extends StatefulWidget {
   const TelaUniversidades({super.key});
@@ -12,29 +14,37 @@ class TelaUniversidades extends StatefulWidget {
 }
 
 class _TelaUniversidadesState extends State<TelaUniversidades> {
-  List<Universidade> listaUniversidades = [];
-  bool carregando = true;
+  late Future<List<Universidade>> futureLista;
 
   @override
   void initState() {
     super.initState();
-    carregarUniversidades();
-  }
-
-  void carregarUniversidades() async {
-    final universidades = await UniversidadeDao().listarUniversidades();
-    setState(() {
-      listaUniversidades = universidades;
-      carregando = false;
-    });
+    futureLista = UniversidadeApi().listarUniversidades();
+    UniversidadeApi().findByCnpj('');
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        actionsPadding: EdgeInsets.only(right: 20),
         backgroundColor: const Color(0xFFBDE0FE),
+        actions: [
+          IconButton(
+            onPressed: (){
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => FavoritosUniversidades()
+                  )
+              );
+            },
+            icon: Icon(Icons.favorite, size: 30),
+            color: Colors.pinkAccent,
+        ),
+    ]
       ),
+
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -57,23 +67,33 @@ class _TelaUniversidadesState extends State<TelaUniversidades> {
               ),
             ),
             const SizedBox(height: 20),
-            carregando
-                ? const Expanded(
-              child: Center(
-                child: CircularProgressIndicator(),
-              ),
-            )
-                : Expanded(
-              child: ListView.builder(
-                itemCount: listaUniversidades.length,
-                itemBuilder: (context, i) {
-                  return EstruturaBotao(universidade: listaUniversidades[i]);
+            Expanded(
+              child: FutureBuilder<List<Universidade>>(
+                future: futureLista,
+                builder: (context, snapshot) {
+                  if (snapshot.hasData) {
+                    List<Universidade> listaUniversidades = snapshot.requireData;
+                    return buildListView(listaUniversidades);
+                  }
+
+                  return const Center(
+                    child: CircularProgressIndicator(),
+                  );
                 },
               ),
             ),
           ],
         ),
       ),
+    );
+  }
+
+  Widget buildListView(List<Universidade> listaUniversidades) {
+    return ListView.builder(
+      itemCount: listaUniversidades.length,
+      itemBuilder: (context, i) {
+        return EstruturaBotao(universidade: listaUniversidades[i]);
+      },
     );
   }
 }
