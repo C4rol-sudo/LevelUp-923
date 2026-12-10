@@ -20,7 +20,6 @@ class _TelaUniversidadesState extends State<TelaUniversidades> {
   void initState() {
     super.initState();
     futureLista = UniversidadeApi().listarUniversidades();
-    UniversidadeApi().findByCnpj('');
   }
 
   @override
@@ -39,9 +38,26 @@ class _TelaUniversidadesState extends State<TelaUniversidades> {
                   )
               );
             },
-            icon: Icon(Icons.favorite, size: 30),
+            icon: Icon(Icons.favorite, size: 30, shadows: [
+              Shadow(
+                color: Colors.black26,
+                blurRadius: 6,
+                offset: Offset(2, 4),
+              ),
+            ],),
             color: Colors.pinkAccent,
-        ),
+              style: IconButton.styleFrom(
+                side: const BorderSide(
+                    color: Color(0xFF8FCCFF),
+                    width: 3
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+              )
+
+
+          ),
     ]
       ),
 
