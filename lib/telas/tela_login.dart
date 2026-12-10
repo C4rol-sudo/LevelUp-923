@@ -44,7 +44,7 @@ class _TelaLogin extends State<TelaLogin> {
                 Text(
                     'Entre no LevelUp',
                     style: GoogleFonts.chewy( fontSize: 38,
-                        color: Colors.blue,
+                        color: Colors.black,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 1.5,
                         shadows: const [
