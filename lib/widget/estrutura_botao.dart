@@ -15,13 +15,11 @@ class EstruturaBotao extends StatefulWidget {
 }
 
 class _EstruturaBotaoState extends State<EstruturaBotao> {
-  bool _favoritado = false;
   bool _carregandoMapa = false;
   final LocalizacaoApi _localizacaoApi = LocalizacaoApi();
 
   Future<void> _abrirMapa() async {
     setState(() => _carregandoMapa = true);
-
     final localizacao = await _localizacaoApi.findByUniversidade(widget.universidade);
 
     if (!mounted) return;
@@ -43,6 +41,12 @@ class _EstruturaBotaoState extends State<EstruturaBotao> {
 
   @override
   Widget build(BuildContext context) {
+    final favoritoProvider = context.watch<FavoritoProvider>();
+
+    final bool favoritado = favoritoProvider.favoritosUni.any(
+          (u) => u.razao_social == widget.universidade.razao_social,
+    );
+
     return Column(
       children: [
         SizedBox(
@@ -65,13 +69,14 @@ class _EstruturaBotaoState extends State<EstruturaBotao> {
                   backgroundColor: Colors.white,
                   child: IconButton(
                     onPressed: () {
-                      context.read<FavoritoProvider>().addFavorito(widget.universidade);
-                      setState(() {
-                        _favoritado = !_favoritado;
-                      });
+                      if(favoritado){
+                        context.read<FavoritoProvider>().removeFavorito(widget.universidade);
+                      }else{
+                        context.read<FavoritoProvider>().addFavorito(widget.universidade);
+                      }
                     },
                     icon: const Icon(Icons.favorite, size: 20),
-                    color: _favoritado ? Colors.pinkAccent : const Color(0xFF70BDFB),
+                    color: favoritado ? Colors.pinkAccent : const Color(0xFF70BDFB),
                   ),
                 ),
                 const SizedBox(width: 15),
