@@ -43,15 +43,16 @@ class _PerfilState extends State<Perfil> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Meu Perfil', style: GoogleFonts.chewy(fontSize: 38)),
-        backgroundColor: const Color(0xFFC8B7ED),
+        backgroundColor: const Color(0xFFC1ACEF),
         centerTitle: true,
       ),
+      backgroundColor: const Color(0xFFE4DBFA),
       body: Column(
         children: [
           const SizedBox(height: 20),
           CircleAvatar(
             radius: 45,
-            backgroundColor: const Color(0xFFC8B7ED),
+            backgroundColor: const Color(0xFFC1ACEF),
             child: Icon(Icons.person, size: 45, color: Color(0xFFFAFAFA)),
           ),
           const SizedBox(height: 10),
@@ -65,7 +66,7 @@ class _PerfilState extends State<Perfil> {
             margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
             elevation: 3,
             child: ListTile(
-              leading: const Icon(Icons.location_on, color: Color(0xFFC8B7ED), size: 32),
+              leading: const Icon(Icons.location_on, color: Color(0xFFC1ACEF), size: 32),
               title: Text(
                 "Escola Estadual Professor José Quintela Cavalcante",
                 style: GoogleFonts.lora(fontSize: 16, fontWeight: FontWeight.bold),
@@ -95,7 +96,7 @@ class _PerfilState extends State<Perfil> {
                 return Card(
                   margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                   child: ListTile(
-                    leading: Icon(Icons.bar_chart, color: Color(0xFFC8B7ED)),
+                    leading: Icon(Icons.bar_chart, color: Color(0xFFC1ACEF)),
                     title: Text(item.materia),
                     subtitle: Text("Acertos: ${item.acertos} de ${item.total}"),
                   ),
