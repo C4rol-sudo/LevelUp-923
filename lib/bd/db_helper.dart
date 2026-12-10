@@ -17,8 +17,6 @@ class DBHelper{
 
     //Tabelas
 
-
-
     String sql = '''
    CREATE TABLE QUESTAO(
    id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -77,39 +75,42 @@ class DBHelper{
 
     sql = '''CREATE TABLE UNIVERSIDADE (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
-          nome TEXT NOT NULL,
-          estado TEXT NOT NULL,
-          cidade TEXT NOT NULL,
+          razao_social TEXT NOT NULL,
+          uf TEXT NOT NULL,
+          municipio TEXT NOT NULL,
           cep TEXT NOT NULL
           );
           ''';
     await db.execute(sql);
 
-    sql = '''INSERT INTO UNIVERSIDADE (nome, estado, cidade, cep) VALUES ('UFAL', 'Alagoas', 'Arapiraca', '57300-000')''';
+    sql = '''INSERT INTO UNIVERSIDADE (razao_social, uf, municipio, cep) VALUES ('UFAL', 'AL', 'Arapiraca', '57300-000')''';
     await db.execute(sql);
 
-    sql = '''INSERT INTO UNIVERSIDADE (nome, estado, cidade, cep) VALUES ('UFAL', 'Alagoas', 'Arapiraca', '57300-000')''';
+    sql = '''INSERT INTO UNIVERSIDADE (razao_social, uf, municipio, cep) VALUES ('UFAL', 'AL', 'Arapiraca', '57300-000')''';
     await db.execute(sql);
 
-    sql = '''INSERT INTO UNIVERSIDADE (nome, estado, cidade, cep) VALUES ('UFAL', 'Alagoas', 'Arapiraca', '57300-000')''';
+    sql = '''INSERT INTO UNIVERSIDADE (razao_social, uf, municipio, cep) VALUES ('UFAL', 'AL', 'Arapiraca', '57300-000')''';
     await db.execute(sql);
 
-    sql = '''INSERT INTO UNIVERSIDADE (nome, estado, cidade, cep) VALUES ('UFAL', 'Alagoas', 'Arapiraca', '57300-000')''';
+    sql = '''INSERT INTO UNIVERSIDADE (razao_social, uf, municipio, cep) VALUES ('UFAL', 'AL', 'Arapiraca', '57300-000')''';
     await db.execute(sql);
 
-    sql = '''INSERT INTO UNIVERSIDADE (nome, estado, cidade, cep) VALUES ('UFAL', 'Alagoas', 'Arapiraca', '57300-000')''';
+    sql = '''INSERT INTO UNIVERSIDADE (razao_social, uf, municipio, cep) VALUES ('UFAL', 'AL', 'Arapiraca', '57300-000')''';
     await db.execute(sql);
 
-    sql = '''INSERT INTO UNIVERSIDADE (nome, estado, cidade, cep) VALUES ('UFAL', 'Alagoas', 'Arapiraca', '57300-000')''';
+    sql = '''INSERT INTO UNIVERSIDADE (razao_social, uf, municipio, cep) VALUES ('UFAL', 'AL', 'Arapiraca', '57300-000')''';
     await db.execute(sql);
 
-    sql = '''INSERT INTO UNIVERSIDADE (nome, estado, cidade, cep) VALUES ('UFAL', 'Alagoas', 'Arapiraca', '57300-000')''';
+    sql = '''INSERT INTO UNIVERSIDADE (razao_social, uf, municipio, cep) VALUES ('UFAL', 'AL', 'Arapiraca', '57300-000')''';
     await db.execute(sql);
 
-    sql = '''INSERT INTO UNIVERSIDADE (nome, estado, cidade, cep) VALUES ('UFAL', 'Alagoas', 'Arapiraca', '57300-000')''';
+    sql = '''INSERT INTO UNIVERSIDADE (razao_social, uf, municipio, cep) VALUES ('UFAL', 'AL', 'Arapiraca', '57300-000')''';
     await db.execute(sql);
 
-    sql = '''INSERT INTO UNIVERSIDADE (nome, estado, cidade, cep) VALUES ('UFAL', 'Alagoas', 'Arapiraca', '57300-000')''';
+    sql = '''INSERT INTO UNIVERSIDADE (razao_social, uf, municipio, cep) VALUES ('UFAL', 'AL', 'Arapiraca', '57300-000')''';
+    await db.execute(sql);
+
+    sql = '''INSERT INTO UNIVERSIDADE (razao_social, uf, municipio, cep) VALUES ('UFAL', 'AL', 'Arapiraca', '57300-000')''';
     await db.execute(sql);
 
     sql = '''CREATE TABLE RANKING (
@@ -155,14 +156,16 @@ class DBHelper{
     sql = '''INSERT INTO RANKING (name,level) VALUES ('Maya','LV.13');''';
     await db.execute(sql);
 
+
     sql = '''
-CREATE TABLE DESEMPENHO(
+  CREATE TABLE DESEMPENHO(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   materia TEXT NOT NULL,
   acertos INTEGER NOT NULL,
   total INTEGER NOT NULL
-);
-''';
+  );
+  ''';
+
     await db.execute(sql);
 
     await db.execute("INSERT INTO DESEMPENHO (materia, acertos, total) VALUES ('Linguagens', 32, 45);");
@@ -170,7 +173,19 @@ CREATE TABLE DESEMPENHO(
     await db.execute("INSERT INTO DESEMPENHO (materia, acertos, total) VALUES ('Ciências da Natureza', 15, 45);");
     await db.execute("INSERT INTO DESEMPENHO (materia, acertos, total) VALUES ('Matemática', 40, 45);");
 
+    sql = '''
+    CREATE TABLE USER(
+    username TEXT NOT NULL,
+    password TEXT NOT NULL
+    );
+    ''';
 
+    await db.execute(sql);
+
+    await db.execute("INSERT INTO USER (username, password) VALUES ('Carol', '12554667');");
+    await db.execute("INSERT INTO USER (username, password) VALUES ('Thauanny', '12345678');");
+    await db.execute("INSERT INTO USER (username, password) VALUES ('Samily', '12345678');");
+    await db.execute("INSERT INTO USER (username, password) VALUES ('Rebeca', '12345678');");
 
 
 ///String sqlNatureza = '''
