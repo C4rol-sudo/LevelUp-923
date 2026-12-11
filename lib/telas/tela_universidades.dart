@@ -49,10 +49,10 @@ class _TelaUniversidadesState extends State<TelaUniversidades> {
               style: IconButton.styleFrom(
                 side: const BorderSide(
                     color: Color(0xFF8FCCFF),
-                    width: 3
+                    width: 14
                 ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(20),
                 ),
               )
 
