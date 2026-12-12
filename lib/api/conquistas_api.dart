@@ -23,7 +23,7 @@ class AlunoDestaque {
   }
 }
 
-class RankingApi {
+class ConquistasApi {
   final dio = Dio();
 
   Future<List<AlunoDestaque>> fetchRankingEnem() async {
