@@ -1,32 +1,32 @@
 import 'package:flutter/material.dart';
-import 'package:levelup/api/ranking_api.dart';
+import 'package:levelup/api/conquistas_api.dart';
 
-class RankingPage extends StatefulWidget {
-  const RankingPage({super.key});
+class ConquistasPage extends StatefulWidget {
+  const ConquistasPage({super.key});
 
   @override
-  State<RankingPage> createState() => _RankingPageState();
+  State<ConquistasPage> createState() => _ConquistasPageState();
 }
 
-class _RankingPageState extends State<RankingPage> {
-  final RankingApi _rankingApi = RankingApi();
-  late Future<List<AlunoDestaque>> _futureRanking;
+class _ConquistasPageState extends State<ConquistasPage> {
+  final ConquistasApi _conquistasApi = ConquistasApi();
+  late Future<List<AlunoDestaque>> _futureConquistas;
 
   @override
   void initState() {
     super.initState();
-    _futureRanking = _rankingApi.fetchRankingEnem();
+    _futureConquistas = _ConquistasApi.fetchConquistasEnem();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Ranking ENEM 2026'),
+        title: const Text('Conquistas ENEM 2026'),
         backgroundColor: Colors.teal,
       ),
       body: FutureBuilder<List<AlunoDestaque>>(
-        future: _futureRanking,
+        future: _futureConquistas,
         builder: (context, snapshot) {
 
           if (snapshot.connectionState == ConnectionState.waiting) {
@@ -38,7 +38,7 @@ class _RankingPageState extends State<RankingPage> {
           if (snapshot.hasError) {
             return Center(
               child: Text(
-                'Erro ao carregar ranking: ${snapshot.error}',
+                'Erro ao carregar conquistas: ${snapshot.error}',
                 style: const TextStyle(color: Colors.red),
               ),
             );
@@ -75,7 +75,7 @@ class _RankingPageState extends State<RankingPage> {
             );
           }
           return const Center(
-            child: Text('Nenhum aluno encontrado no ranking.'),
+            child: Text('Nenhuma conquista de aluno encontrado.'),
           );
         },
       ),
