@@ -5,12 +5,16 @@ class AlunoDestaque {
   final int pontuacao;
   final String estado;
   final String conquista;
+  final double latitude;
+  final double longitude;
 
   AlunoDestaque({
     required this.nome,
     required this.pontuacao,
     required this.estado,
     required this.conquista,
+    required this.latitude,
+    required this.longitude,
   });
 
   factory AlunoDestaque.fromJson(Map<String, dynamic> json) {
@@ -19,6 +23,8 @@ class AlunoDestaque {
       pontuacao: json['pontuacao'] ?? 0,
       estado: json['estado'] ?? 'BR',
       conquista: json['conquista'] ?? 'Nota 1000',
+      latitude: (json['latitude'] ?? -15.7938889).toDouble(),
+      longitude: (json['longitude'] ?? -47.882778).toDouble(),
     );
   }
 }
