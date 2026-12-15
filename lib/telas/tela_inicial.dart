@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:levelup/telas/pontuacao.dart';
-import 'package:levelup/telas/conquistas.dart';
+import 'package:levelup/pages/conquistas_page.dart';
 import 'package:levelup/telas/perfil.dart';
 import 'package:levelup/telas/tela_universidades.dart';
 import 'package:levelup/telas/escolha_area.dart';
