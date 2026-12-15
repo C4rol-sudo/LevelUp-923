@@ -18,7 +18,7 @@ class _telainicial extends State<TelaInicial> {
   List pages = [
     const TelaInicio(),
     Pontuacao(),
-    Conquistas(),
+    ConquistasPage(),
     Perfil(),
   ];
 
