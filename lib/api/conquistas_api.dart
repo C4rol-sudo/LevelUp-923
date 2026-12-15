@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:dio/dio.dart';
 
 class AlunoDestaque {
@@ -23,7 +24,7 @@ class AlunoDestaque {
       pontuacao: json['pontuacao'] ?? 0,
       estado: json['estado'] ?? 'BR',
       conquista: json['conquista'] ?? 'Nota 1000',
-      latitude: (json['latitude'] ?? -15.7938889).toDouble(),
+      latitude: (json['latitude'] ?? -15.793889).toDouble(),
       longitude: (json['longitude'] ?? -47.882778).toDouble(),
     );
   }
@@ -38,7 +39,10 @@ class ConquistasApi {
     );
 
     if (response.statusCode == 200) {
-      List<dynamic> data = response.data;
+      final decoded = response.data is String
+          ? jsonDecode(response.data)
+          : response.data;
+      List<dynamic> data = decoded;
       return data.map((json) => AlunoDestaque.fromJson(json)).toList();
     } else {
       throw Exception('Falha ao carregar as conquistas do ENEM');
