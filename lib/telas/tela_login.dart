@@ -129,7 +129,6 @@ class _TelaLogin extends State<TelaLogin> {
 
 
     bool isAuth = await UserDao().login(username, password);
-    // if (user == 'marina@gmail.com' && password == '123456'){
 
 
     if (isAuth) {
