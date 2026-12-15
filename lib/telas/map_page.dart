@@ -35,7 +35,7 @@ class MapSampleState extends State<MapPage> {
           target: widget.location,
           zoom: 14,
         ),
-        onMapCreated: (GoogleMapController controller) {
+        onMapCreated: (GoogleMapController controller) {//quando o mapa termina de ser desenhado
           _controller.complete(controller);
         },
       ),
